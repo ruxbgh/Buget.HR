@@ -1,0 +1,1313 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bugetare Personal 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Sora:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a2e;
+    --ink-light: #3d3d5c;
+    --paper: #f5f2eb;
+    --paper-dark: #ede9e0;
+    --accent: #c84b31;
+    --accent2: #2d6a4f;
+    --accent3: #e9c46a;
+    --muted: #8a8a9a;
+    --border: #d4cfc4;
+    --surface: #ffffff;
+    --shadow: 0 2px 12px rgba(26,26,46,0.08);
+    --shadow-lg: 0 8px 32px rgba(26,26,46,0.12);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Sora', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 28px 40px 24px;
+    display: flex;
+    align-items: flex-end;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  header .logo-block h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2rem;
+    line-height: 1;
+    letter-spacing: -0.5px;
+  }
+  header .logo-block h1 span { color: var(--accent3); }
+  header .logo-block p {
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-top: 4px;
+    font-weight: 300;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  header .fiscal-badge {
+    margin-left: auto;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .badge {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 0.7rem;
+    font-family: 'DM Mono', monospace;
+    color: var(--paper);
+    white-space: nowrap;
+  }
+  .badge span { color: var(--accent3); font-weight: 500; }
+
+  /* TABS */
+  .tabs {
+    background: var(--ink);
+    display: flex;
+    padding: 0 40px;
+    border-bottom: 2px solid var(--accent);
+  }
+  .tab-btn {
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-family: 'Sora', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 500;
+    padding: 14px 22px;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    transition: all 0.2s;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -2px;
+  }
+  .tab-btn:hover { color: var(--paper); }
+  .tab-btn.active {
+    color: var(--accent3);
+    border-bottom-color: var(--accent3);
+  }
+
+  /* CONTENT */
+  .content { padding: 32px 40px; max-width: 1400px; margin: 0 auto; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* SECTION TITLES */
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.5rem;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .section-sub {
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-bottom: 24px;
+    font-weight: 300;
+  }
+
+  /* CARDS */
+  .card {
+    background: var(--surface);
+    border-radius: 12px;
+    padding: 24px 28px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    margin-bottom: 20px;
+  }
+  .card-title {
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--paper-dark);
+  }
+
+  /* FORM ELEMENTS */
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 16px;
+  }
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  .form-group label {
+    font-size: 0.72rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-light);
+  }
+  .form-group input, .form-group select {
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 9px 13px;
+    font-family: 'Sora', sans-serif;
+    font-size: 0.85rem;
+    color: var(--ink);
+    background: var(--paper);
+    transition: border-color 0.2s;
+    outline: none;
+  }
+  .form-group input:focus, .form-group select:focus {
+    border-color: var(--accent);
+  }
+
+  /* BUTTONS */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-family: 'Sora', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .btn-primary { background: var(--accent); color: white; }
+  .btn-primary:hover { background: #a83a23; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(200,75,49,0.3); }
+  .btn-success { background: var(--accent2); color: white; }
+  .btn-success:hover { background: #1e4d38; }
+  .btn-ghost { background: transparent; color: var(--ink-light); border: 1.5px solid var(--border); }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+  .btn-danger { background: transparent; color: var(--accent); border: 1.5px solid var(--accent); }
+  .btn-danger:hover { background: var(--accent); color: white; }
+  .btn-sm { padding: 6px 12px; font-size: 0.72rem; }
+
+  /* EMPLOYEE TABLE */
+  .emp-table { width: 100%; border-collapse: collapse; }
+  .emp-table th {
+    font-size: 0.68rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--muted);
+    padding: 10px 14px;
+    text-align: left;
+    border-bottom: 1.5px solid var(--border);
+    white-space: nowrap;
+  }
+  .emp-table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--paper-dark);
+    font-size: 0.83rem;
+    vertical-align: middle;
+  }
+  .emp-table tr:last-child td { border-bottom: none; }
+  .emp-table tr:hover td { background: var(--paper); }
+  .emp-table input {
+    border: 1px solid transparent;
+    background: transparent;
+    font-family: 'Sora', sans-serif;
+    font-size: 0.83rem;
+    color: var(--ink);
+    padding: 4px 6px;
+    border-radius: 4px;
+    width: 100%;
+    outline: none;
+    transition: all 0.15s;
+  }
+  .emp-table input:hover { border-color: var(--border); background: var(--paper); }
+  .emp-table input:focus { border-color: var(--accent); background: white; }
+
+  /* STATS GRID */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .stat-card {
+    background: var(--surface);
+    border-radius: 10px;
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+  }
+  .stat-card .label {
+    font-size: 0.68rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .stat-card .value {
+    font-family: 'DM Mono', monospace;
+    font-size: 1.35rem;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1;
+  }
+  .stat-card .value.accent { color: var(--accent); }
+  .stat-card .value.green { color: var(--accent2); }
+  .stat-card .sub {
+    font-size: 0.68rem;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+  .stat-card.highlight { background: var(--ink); border-color: var(--ink); }
+  .stat-card.highlight .label { color: rgba(255,255,255,0.5); }
+  .stat-card.highlight .value { color: var(--accent3); }
+  .stat-card.highlight .sub { color: rgba(255,255,255,0.4); }
+
+  /* BUDGET TABLE */
+  .budget-wrap { overflow-x: auto; }
+  .budget-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.78rem;
+    min-width: 1100px;
+  }
+  .budget-table th {
+    padding: 10px 12px;
+    text-align: right;
+    font-size: 0.65rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    border-bottom: 1.5px solid var(--border);
+    white-space: nowrap;
+  }
+  .budget-table th:first-child { text-align: left; }
+  .budget-table td {
+    padding: 10px 12px;
+    text-align: right;
+    border-bottom: 1px solid var(--paper-dark);
+    font-family: 'DM Mono', monospace;
+    white-space: nowrap;
+  }
+  .budget-table td:first-child {
+    text-align: left;
+    font-family: 'Sora', sans-serif;
+    font-weight: 500;
+    font-size: 0.8rem;
+  }
+  .budget-table .total-row td {
+    background: var(--paper-dark);
+    font-weight: 600;
+    border-bottom: 1.5px solid var(--border);
+  }
+  .budget-table .grand-row td {
+    background: var(--ink);
+    color: var(--accent3);
+    font-weight: 600;
+    font-size: 0.82rem;
+  }
+  .budget-table .grand-row td:first-child { color: var(--paper); border-radius: 0; }
+  .budget-table tr:hover td:not(.grand-row td):not(.total-row td) { background: var(--paper); }
+
+  /* MONTH SELECTOR */
+  .month-select-wrap { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; align-items: center; }
+  .month-btn {
+    border: 1.5px solid var(--border);
+    background: white;
+    border-radius: 6px;
+    padding: 6px 14px;
+    font-size: 0.72rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-family: 'Sora', sans-serif;
+    color: var(--ink-light);
+  }
+  .month-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .month-btn.active { background: var(--ink); border-color: var(--ink); color: var(--accent3); }
+  .month-btn.all-btn { background: var(--accent2); border-color: var(--accent2); color: white; }
+
+  /* EMP DETAIL TABLE */
+  .emp-detail-wrap { overflow-x: auto; }
+  .emp-detail-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.77rem;
+    min-width: 900px;
+  }
+  .emp-detail-table th {
+    padding: 9px 12px;
+    text-align: right;
+    font-size: 0.63rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    border-bottom: 1.5px solid var(--border);
+    white-space: nowrap;
+    background: var(--paper-dark);
+  }
+  .emp-detail-table th:first-child, .emp-detail-table th:nth-child(2) { text-align: left; }
+  .emp-detail-table td {
+    padding: 9px 12px;
+    text-align: right;
+    border-bottom: 1px solid var(--paper-dark);
+    font-family: 'DM Mono', monospace;
+  }
+  .emp-detail-table td:first-child, .emp-detail-table td:nth-child(2) {
+    text-align: left;
+    font-family: 'Sora', sans-serif;
+    font-size: 0.78rem;
+  }
+  .emp-detail-table .subtotal-row td { background: var(--paper-dark); font-weight: 600; }
+  .emp-detail-table tr:hover td { background: rgba(245,242,235,0.7); }
+  .neg { color: var(--accent); }
+  .pos { color: var(--accent2); }
+
+  /* CHARTS */
+  .chart-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 900px) { .chart-grid { grid-template-columns: 1fr; } }
+  canvas { width: 100% !important; }
+
+  /* TOOLBAR */
+  .toolbar { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; align-items: center; }
+
+  /* EMPTY STATE */
+  .empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--muted);
+  }
+  .empty-state .icon { font-size: 3rem; margin-bottom: 12px; }
+  .empty-state p { font-size: 0.9rem; }
+
+  /* EMPLOYEE SELECTOR */
+  .emp-select-wrap { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; align-items: center; }
+  .emp-chip {
+    border: 1.5px solid var(--border);
+    background: white;
+    border-radius: 20px;
+    padding: 5px 14px;
+    font-size: 0.72rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-family: 'Sora', sans-serif;
+    color: var(--ink-light);
+  }
+  .emp-chip:hover { border-color: var(--accent); color: var(--accent); }
+  .emp-chip.active { background: var(--ink); border-color: var(--ink); color: var(--accent3); }
+
+  /* PRINT */
+  @media print {
+    .tabs, header .fiscal-badge, .toolbar, .btn, .month-select-wrap, .emp-select-wrap { display: none !important; }
+    .tab-panel { display: block !important; }
+    body { background: white; }
+    .card { box-shadow: none; border: 1px solid #ccc; }
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    header { padding: 20px; }
+    .content { padding: 20px; }
+    .tabs { padding: 0 20px; }
+    .tab-btn { padding: 12px 14px; font-size: 0.72rem; }
+    .stats-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  .info-tag {
+    display: inline-block;
+    background: var(--paper-dark);
+    border-radius: 4px;
+    padding: 2px 8px;
+    font-size: 0.68rem;
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+  }
+  .info-tag.red { background: rgba(200,75,49,0.1); color: var(--accent); }
+  .info-tag.green { background: rgba(45,106,79,0.1); color: var(--accent2); }
+
+  .separator { height: 1px; background: var(--border); margin: 20px 0; }
+
+  .fiscal-note {
+    background: rgba(233,196,106,0.15);
+    border-left: 3px solid var(--accent3);
+    border-radius: 0 8px 8px 0;
+    padding: 12px 16px;
+    font-size: 0.75rem;
+    color: var(--ink-light);
+    margin-bottom: 20px;
+    line-height: 1.6;
+  }
+  .fiscal-note strong { color: var(--ink); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-block">
+    <h1>Buget <span>Personal</span></h1>
+    <p>Planificare costuri salariale · Exercițiu financiar 2026</p>
+  </div>
+  <div class="fiscal-badge">
+    <div class="badge">CAS <span>25%</span></div>
+    <div class="badge">CASS <span>10%</span></div>
+    <div class="badge">Impozit <span>10%</span></div>
+    <div class="badge">CAM <span>2.25%</span></div>
+    <div class="badge">Tichete <span>40 RON/zi</span></div>
+    <div class="badge">Ore supl. <span>+200% spor</span></div>
+  </div>
+</header>
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="switchTab('angajati')">👤 Angajați</button>
+  <button class="tab-btn" onclick="switchTab('buget')">📊 Buget Anual</button>
+  <button class="tab-btn" onclick="switchTab('detaliu')">🔍 Detaliu Lunar</button>
+  <button class="tab-btn" onclick="switchTab('grafice')">📈 Grafice</button>
+</div>
+
+<!-- ==================== TAB 1: ANGAJAȚI ==================== -->
+<div class="content">
+<div id="tab-angajati" class="tab-panel active">
+  <div class="section-title">Gestionare Angajați</div>
+  <div class="section-sub">Adaugă și configurează fiecare angajat. Modificările se reflectă automat în toate calculele.</div>
+
+  <div class="fiscal-note">
+    <strong>Notă fiscală 2026:</strong> Salariul minim brut = 4.050 lei (ian–iun) / 4.325 lei (iul–dec). Suma neimpozabilă pentru salariul minim: 300 lei (ian–iun) / 200 lei (iul–dec). Tichetele de masă: scutite CAS/CASS, impozitate 10%. Orele suplimentare (25 ore/lună): spor 200% — salariu orar normal × 3, impozabile integral.
+  </div>
+
+  <div class="card">
+    <div class="card-title">Adaugă Angajat Nou</div>
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Nume complet</label>
+        <input type="text" id="new-name" placeholder="ex: Popescu Ion">
+      </div>
+      <div class="form-group">
+        <label>Funcție</label>
+        <input type="text" id="new-role" placeholder="ex: Economist">
+      </div>
+      <div class="form-group">
+        <label>Salariu Brut Lunar (RON)</label>
+        <input type="number" id="new-brut" placeholder="ex: 7500" min="4050">
+      </div>
+      <div class="form-group">
+        <label>Zile lucrate/lună (tichete)</label>
+        <input type="number" id="new-zile" placeholder="ex: 21" min="0" max="23" value="21">
+      </div>
+      <div class="form-group">
+        <label>Prime lunare (RON)</label>
+        <input type="number" id="new-prime" placeholder="ex: 500" min="0" value="0">
+      </div>
+      <div class="form-group" style="justify-content:flex-end;">
+        <label>&nbsp;</label>
+        <button class="btn btn-primary" onclick="addEmployee()">＋ Adaugă Angajat</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Lista Angajaților <span id="emp-count-badge" class="info-tag">0 angajați</span></div>
+    <div id="emp-table-wrap">
+      <div class="empty-state">
+        <div class="icon">👥</div>
+        <p>Niciun angajat adăugat. Completează formularul de mai sus.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== TAB 2: BUGET ANUAL ==================== -->
+<div id="tab-buget" class="tab-panel">
+  <div class="section-title">Buget Anual 2026</div>
+  <div class="section-sub">Sinteză costuri salariale pe 12 luni, per angajat și total firmă.</div>
+
+  <div id="summary-stats" class="stats-grid"></div>
+
+  <div class="card">
+    <div class="card-title">Costuri Totale per Angajat — An 2026</div>
+    <div class="budget-wrap">
+      <table class="budget-table" id="annual-table">
+        <thead>
+          <tr>
+            <th>Angajat</th>
+            <th>Funcție</th>
+            <th>Brut Bază</th>
+            <th>Ore Supl.</th>
+            <th>Prime</th>
+            <th>Total Brut</th>
+            <th>CAS Ang.</th>
+            <th>CASS Ang.</th>
+            <th>Impozit</th>
+            <th>Net Încasat</th>
+            <th>Tichete</th>
+            <th>CAM Ang.</th>
+            <th>Cost Total Firm.</th>
+          </tr>
+        </thead>
+        <tbody id="annual-body"></tbody>
+        <tfoot id="annual-foot"></tfoot>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Detaliu Lunar — Costuri Totale Firmă</div>
+    <div class="budget-wrap">
+      <table class="budget-table" id="monthly-total-table">
+        <thead>
+          <tr>
+            <th>Lună</th>
+            <th>Brut Total</th>
+            <th>Ore Supl.</th>
+            <th>Prime</th>
+            <th>CAS</th>
+            <th>CASS</th>
+            <th>Impozit</th>
+            <th>Net Total</th>
+            <th>Tichete</th>
+            <th>CAM</th>
+            <th>Cost Firmă/Lună</th>
+          </tr>
+        </thead>
+        <tbody id="monthly-total-body"></tbody>
+        <tfoot id="monthly-total-foot"></tfoot>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== TAB 3: DETALIU LUNAR ==================== -->
+<div id="tab-detaliu" class="tab-panel">
+  <div class="section-title">Detaliu Lunar per Angajat</div>
+  <div class="section-sub">Stat de plată detaliat: toate reținerilesociale, net, tichete, cost angajator.</div>
+
+  <div class="month-select-wrap">
+    <span style="font-size:0.75rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em;">Lună:</span>
+    <button class="month-btn" onclick="selectMonth(0)">Ian</button>
+    <button class="month-btn" onclick="selectMonth(1)">Feb</button>
+    <button class="month-btn" onclick="selectMonth(2)">Mar</button>
+    <button class="month-btn" onclick="selectMonth(3)">Apr</button>
+    <button class="month-btn" onclick="selectMonth(4)">Mai</button>
+    <button class="month-btn" onclick="selectMonth(5)">Iun</button>
+    <button class="month-btn" onclick="selectMonth(6)">Iul</button>
+    <button class="month-btn" onclick="selectMonth(7)">Aug</button>
+    <button class="month-btn" onclick="selectMonth(8)">Sep</button>
+    <button class="month-btn" onclick="selectMonth(9)">Oct</button>
+    <button class="month-btn" onclick="selectMonth(10)">Nov</button>
+    <button class="month-btn active" onclick="selectMonth(11)">Dec</button>
+  </div>
+
+  <div class="emp-select-wrap" id="emp-chips-wrap">
+    <span style="font-size:0.75rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em;">Angajat:</span>
+  </div>
+
+  <div class="card">
+    <div class="card-title" id="detail-title">Stat de Plată</div>
+    <div class="emp-detail-wrap">
+      <table class="emp-detail-table">
+        <thead>
+          <tr>
+            <th>Element</th>
+            <th>Descriere</th>
+            <th>Valoare (RON)</th>
+          </tr>
+        </thead>
+        <tbody id="detail-body"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== TAB 4: GRAFICE ==================== -->
+<div id="tab-grafice" class="tab-panel">
+  <div class="section-title">Analiză Vizuală</div>
+  <div class="section-sub">Distribuția costurilor și evoluția lunară a bugetului de personal.</div>
+
+  <div class="chart-grid">
+    <div class="card">
+      <div class="card-title">Structura Costului Total Anual</div>
+      <canvas id="chart-pie" height="260"></canvas>
+    </div>
+    <div class="card">
+      <div class="card-title">Cost Total Firmă — Evoluție Lunară</div>
+      <canvas id="chart-line" height="260"></canvas>
+    </div>
+    <div class="card">
+      <div class="card-title">Cost per Angajat (An complet)</div>
+      <canvas id="chart-bar-emp" height="260"></canvas>
+    </div>
+    <div class="card">
+      <div class="card-title">Structura Salariului: Brut vs Net vs Sarcini</div>
+      <canvas id="chart-stacked" height="260"></canvas>
+    </div>
+  </div>
+</div>
+
+</div><!-- end .content -->
+
+<!-- Chart.js -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+// =====================================================
+// STATE
+// =====================================================
+let employees = [];
+let selectedMonth = 11; // default Dec
+let selectedEmpIdx = 0;
+let charts = {};
+
+const MONTHS = ['Ianuarie','Februarie','Martie','Aprilie','Mai','Iunie','Iulie','August','Septembrie','Octombrie','Noiembrie','Decembrie'];
+const MONTHS_SHORT = ['Ian','Feb','Mar','Apr','Mai','Iun','Iul','Aug','Sep','Oct','Nov','Dec'];
+
+// Zile lucrătoare 2026 (estimare standard)
+const WORKING_DAYS_2026 = [21, 20, 21, 21, 20, 21, 23, 21, 22, 22, 20, 22];
+
+// Fiscal 2026
+const FISCAL = {
+  CAS: 0.25,
+  CASS: 0.10,
+  IMPOZIT: 0.10,
+  CAM: 0.0225,
+  TICHET: 40,     // RON/zi
+  SPOR_ORE_SUPL: 2.0, // 200% spor = tarif_orar * (1 + 2) = *3
+  ORE_SUPL_LUNA: 25,
+  ORE_NORMA_LUNA: 167.33, // medie ore/lună normă întreagă
+  // Suma neimpozabilă salariu minim (H1: 300 lei, H2: 200 lei)
+  getDeducereAngajat: function(brut, month) {
+    // Deducere personală standard (simplificată - fără persoane întreținere)
+    // Aplicată la salariul minim brut: 300 lei H1, 200 lei H2
+    const salMin = month < 6 ? 4050 : 4325;
+    const sumaNeimp = month < 6 ? 300 : 200;
+    // Deducere personală: se aplică angajaților cu brut ≤ 3.600 lei → 0 pentru brut mare
+    // Formula oficială simplificată: 
+    if (brut <= salMin) return sumaNeimp;
+    // Deducere de bază pentru brut între salariul minim și 6000
+    if (brut <= 6000) {
+      return Math.max(0, Math.round(sumaNeimp * (1 - (brut - salMin) / (6000 - salMin))));
+    }
+    return 0;
+  }
+};
+
+// =====================================================
+// CALCULE SALARIU
+// =====================================================
+function calcSalariu(emp, monthIdx) {
+  const brut = parseFloat(emp.brut) || 0;
+  const prime = parseFloat(emp.prime) || 0;
+  const zileTichete = parseInt(emp.zile) || 0;
+
+  // Ore suplimentare
+  const tarifOrar = brut / FISCAL.ORE_NORMA_LUNA;
+  const valOreSupl = FISCAL.ORE_SUPL_LUNA * tarifOrar * (1 + FISCAL.SPOR_ORE_SUPL);
+  // 1 = tarif normal + 2 = spor 200%
+
+  // Total brut supus contribuțiilor (brut bază + prime + ore supl)
+  const brutTotal = brut + prime + valOreSupl;
+
+  // Deducere personală
+  const deducere = FISCAL.getDeducereAngajat(brut, monthIdx);
+
+  // Baza calcul CAS/CASS (brut total - deducere)
+  const bazaCAS = Math.max(0, brutTotal - deducere);
+
+  const cas = Math.round(bazaCAS * FISCAL.CAS * 100) / 100;
+  const cass = Math.round(bazaCAS * FISCAL.CASS * 100) / 100;
+
+  // Baza impozit = brut total - CAS - CASS - deducere personală
+  const bazaImpozit = Math.max(0, brutTotal - cas - cass - deducere);
+  const impozit = Math.round(bazaImpozit * FISCAL.IMPOZIT * 100) / 100;
+
+  const netSalariu = Math.round((brutTotal - cas - cass - impozit) * 100) / 100;
+
+  // Tichete de masă (scutite CAS/CASS, impozitate 10%)
+  const valTichete = zileTichete * FISCAL.TICHET;
+  const impozitTichete = Math.round(valTichete * FISCAL.IMPOZIT * 100) / 100;
+  const netTichete = valTichete - impozitTichete;
+
+  const netTotal = netSalariu + netTichete;
+
+  // CAM angajator
+  const cam = Math.round(brutTotal * FISCAL.CAM * 100) / 100;
+
+  // Cost total firmă = brut total + CAM + valoare tichete (angajatorul le suportă integral)
+  const costFirma = Math.round((brutTotal + cam + valTichete) * 100) / 100;
+
+  return {
+    brut, prime, valOreSupl, brutTotal,
+    deducere, bazaCAS, cas, cass, bazaImpozit, impozit,
+    netSalariu, valTichete, impozitTichete, netTichete, netTotal,
+    cam, costFirma, tarifOrar
+  };
+}
+
+function calcAnual(emp) {
+  let totals = {
+    brut: 0, valOreSupl: 0, prime: 0, brutTotal: 0,
+    cas: 0, cass: 0, impozit: 0, netSalariu: 0,
+    valTichete: 0, netTotal: 0, cam: 0, costFirma: 0
+  };
+  for (let m = 0; m < 12; m++) {
+    const r = calcSalariu(emp, m);
+    totals.brut += r.brut;
+    totals.valOreSupl += r.valOreSupl;
+    totals.prime += r.prime;
+    totals.brutTotal += r.brutTotal;
+    totals.cas += r.cas;
+    totals.cass += r.cass;
+    totals.impozit += r.impozit;
+    totals.netSalariu += r.netSalariu;
+    totals.valTichete += r.valTichete;
+    totals.netTotal += r.netTotal;
+    totals.cam += r.cam;
+    totals.costFirma += r.costFirma;
+  }
+  Object.keys(totals).forEach(k => { totals[k] = Math.round(totals[k] * 100) / 100; });
+  return totals;
+}
+
+// =====================================================
+// FORMATARE
+// =====================================================
+function fmt(n) {
+  return (Math.round(n * 100) / 100).toLocaleString('ro-RO', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+function fmtK(n) {
+  if (n >= 1000000) return (n/1000000).toFixed(1) + ' M';
+  if (n >= 1000) return (n/1000).toFixed(1) + ' K';
+  return fmt(n);
+}
+
+// =====================================================
+// EMPLOYEES CRUD
+// =====================================================
+function addEmployee() {
+  const name = document.getElementById('new-name').value.trim();
+  const role = document.getElementById('new-role').value.trim();
+  const brut = parseFloat(document.getElementById('new-brut').value);
+  const zile = parseInt(document.getElementById('new-zile').value);
+  const prime = parseFloat(document.getElementById('new-prime').value) || 0;
+
+  if (!name) { alert('Introduceți numele angajatului!'); return; }
+  if (!brut || brut < 4050) { alert('Salariul brut trebuie să fie cel puțin 4.050 RON (salariul minim 2026)!'); return; }
+
+  employees.push({ id: Date.now(), name, role: role || '—', brut, zile: zile || 21, prime });
+
+  // Reset form
+  document.getElementById('new-name').value = '';
+  document.getElementById('new-role').value = '';
+  document.getElementById('new-brut').value = '';
+  document.getElementById('new-zile').value = '21';
+  document.getElementById('new-prime').value = '0';
+
+  renderAll();
+}
+
+function removeEmployee(id) {
+  if (!confirm('Ștergeți acest angajat?')) return;
+  employees = employees.filter(e => e.id !== id);
+  if (selectedEmpIdx >= employees.length) selectedEmpIdx = Math.max(0, employees.length - 1);
+  renderAll();
+}
+
+function updateEmployee(id, field, value) {
+  const emp = employees.find(e => e.id === id);
+  if (emp) {
+    emp[field] = field === 'name' || field === 'role' ? value : parseFloat(value) || 0;
+    renderAll();
+  }
+}
+
+// =====================================================
+// RENDER ANGAJAȚI TAB
+// =====================================================
+function renderEmployeeTable() {
+  const wrap = document.getElementById('emp-table-wrap');
+  document.getElementById('emp-count-badge').textContent = employees.length + ' angajați';
+
+  if (employees.length === 0) {
+    wrap.innerHTML = `<div class="empty-state"><div class="icon">👥</div><p>Niciun angajat adăugat. Completează formularul de mai sus.</p></div>`;
+    return;
+  }
+
+  let html = `<table class="emp-table"><thead><tr>
+    <th>#</th><th>Nume</th><th>Funcție</th>
+    <th>Brut Bază (RON)</th><th>Zile Tichete</th><th>Prime Lunare (RON)</th>
+    <th>Net Estimat/Lună</th><th>Cost Firmă/Lună</th><th></th>
+  </tr></thead><tbody>`;
+
+  employees.forEach((emp, i) => {
+    const r = calcSalariu(emp, 0); // calcul pentru ian ca referință
+    html += `<tr>
+      <td style="color:var(--muted);font-family:'DM Mono',monospace;font-size:0.75rem">${i+1}</td>
+      <td><input type="text" value="${emp.name}" onchange="updateEmployee(${emp.id},'name',this.value)"></td>
+      <td><input type="text" value="${emp.role}" onchange="updateEmployee(${emp.id},'role',this.value)"></td>
+      <td><input type="number" value="${emp.brut}" min="4050" onchange="updateEmployee(${emp.id},'brut',this.value)" style="text-align:right"></td>
+      <td><input type="number" value="${emp.zile}" min="0" max="23" onchange="updateEmployee(${emp.id},'zile',this.value)" style="text-align:right"></td>
+      <td><input type="number" value="${emp.prime}" min="0" onchange="updateEmployee(${emp.id},'prime',this.value)" style="text-align:right"></td>
+      <td style="font-family:'DM Mono',monospace;color:var(--accent2);font-weight:500">${fmt(r.netTotal)} RON</td>
+      <td style="font-family:'DM Mono',monospace;font-weight:500">${fmt(r.costFirma)} RON</td>
+      <td><button class="btn btn-danger btn-sm" onclick="removeEmployee(${emp.id})">✕</button></td>
+    </tr>`;
+  });
+
+  html += `</tbody></table>`;
+  wrap.innerHTML = html;
+}
+
+// =====================================================
+// RENDER BUGET ANUAL TAB
+// =====================================================
+function renderAnnualBudget() {
+  // Stats
+  const statsWrap = document.getElementById('summary-stats');
+  if (employees.length === 0) {
+    statsWrap.innerHTML = '';
+    document.getElementById('annual-body').innerHTML = '<tr><td colspan="13" style="text-align:center;padding:40px;color:var(--muted)">Adaugă angajați din tab-ul „Angajați"</td></tr>';
+    document.getElementById('annual-foot').innerHTML = '';
+    document.getElementById('monthly-total-body').innerHTML = '';
+    document.getElementById('monthly-total-foot').innerHTML = '';
+    return;
+  }
+
+  let grandTotal = { brut:0,valOreSupl:0,prime:0,brutTotal:0,cas:0,cass:0,impozit:0,netSalariu:0,valTichete:0,netTotal:0,cam:0,costFirma:0 };
+  let annualRows = '';
+
+  employees.forEach(emp => {
+    const t = calcAnual(emp);
+    Object.keys(grandTotal).forEach(k => { if(t[k]!=null) grandTotal[k] += t[k]; });
+    annualRows += `<tr>
+      <td>${emp.name}</td>
+      <td style="color:var(--muted);font-size:0.75rem">${emp.role}</td>
+      <td>${fmt(t.brut)}</td>
+      <td>${fmt(t.valOreSupl)}</td>
+      <td>${fmt(t.prime)}</td>
+      <td style="font-weight:600">${fmt(t.brutTotal)}</td>
+      <td class="neg">(${fmt(t.cas)})</td>
+      <td class="neg">(${fmt(t.cass)})</td>
+      <td class="neg">(${fmt(t.impozit)})</td>
+      <td class="pos" style="font-weight:600">${fmt(t.netTotal)}</td>
+      <td>${fmt(t.valTichete)}</td>
+      <td>${fmt(t.cam)}</td>
+      <td style="font-weight:700;color:var(--ink)">${fmt(t.costFirma)}</td>
+    </tr>`;
+  });
+
+  document.getElementById('annual-body').innerHTML = annualRows;
+  document.getElementById('annual-foot').innerHTML = `<tr class="grand-row">
+    <td colspan="2">TOTAL ANUAL FIRMĂ</td>
+    <td>${fmt(grandTotal.brut)}</td>
+    <td>${fmt(grandTotal.valOreSupl)}</td>
+    <td>${fmt(grandTotal.prime)}</td>
+    <td>${fmt(grandTotal.brutTotal)}</td>
+    <td>(${fmt(grandTotal.cas)})</td>
+    <td>(${fmt(grandTotal.cass)})</td>
+    <td>(${fmt(grandTotal.impozit)})</td>
+    <td>${fmt(grandTotal.netTotal)}</td>
+    <td>${fmt(grandTotal.valTichete)}</td>
+    <td>${fmt(grandTotal.cam)}</td>
+    <td style="font-size:0.92rem">${fmt(grandTotal.costFirma)}</td>
+  </tr>`;
+
+  // Stats cards
+  const nrEmp = employees.length;
+  statsWrap.innerHTML = `
+    <div class="stat-card highlight">
+      <div class="label">Cost Total Firmă / An</div>
+      <div class="value">${fmtK(grandTotal.costFirma)}</div>
+      <div class="sub">RON · ${nrEmp} angajați</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">Cost Mediu / Angajat / Lună</div>
+      <div class="value">${fmt(grandTotal.costFirma / nrEmp / 12)}</div>
+      <div class="sub">RON</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">Total Net Salariați / An</div>
+      <div class="value green">${fmtK(grandTotal.netTotal)}</div>
+      <div class="sub">RON (incl. tichete nete)</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">Total Impozite & Contrib. / An</div>
+      <div class="value accent">${fmtK(grandTotal.cas + grandTotal.cass + grandTotal.impozit + grandTotal.cam)}</div>
+      <div class="sub">RON (CAS+CASS+Imp+CAM)</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">Total Tichete de Masă / An</div>
+      <div class="value">${fmtK(grandTotal.valTichete)}</div>
+      <div class="sub">RON</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">Total Ore Supl. (cost) / An</div>
+      <div class="value">${fmtK(grandTotal.valOreSupl)}</div>
+      <div class="sub">RON (25 ore × 12 luni)</div>
+    </div>
+  `;
+
+  // Monthly total table
+  let monthlyRows = '';
+  let mTotals = { brut:0,valOreSupl:0,prime:0,cas:0,cass:0,impozit:0,netTotal:0,valTichete:0,cam:0,costFirma:0 };
+
+  for (let m = 0; m < 12; m++) {
+    let mr = { brut:0,valOreSupl:0,prime:0,brutTotal:0,cas:0,cass:0,impozit:0,netTotal:0,valTichete:0,cam:0,costFirma:0 };
+    employees.forEach(emp => {
+      const r = calcSalariu(emp, m);
+      Object.keys(mr).forEach(k => { if(r[k]!=null) mr[k] += r[k]; });
+    });
+    Object.keys(mTotals).forEach(k => { if(mr[k]!=null) mTotals[k] += mr[k]; });
+    monthlyRows += `<tr>
+      <td style="font-family:'Sora',sans-serif;font-weight:600">${MONTHS[m]}</td>
+      <td>${fmt(mr.brut)}</td>
+      <td>${fmt(mr.valOreSupl)}</td>
+      <td>${fmt(mr.prime)}</td>
+      <td class="neg">(${fmt(mr.cas)})</td>
+      <td class="neg">(${fmt(mr.cass)})</td>
+      <td class="neg">(${fmt(mr.impozit)})</td>
+      <td class="pos">${fmt(mr.netTotal)}</td>
+      <td>${fmt(mr.valTichete)}</td>
+      <td>${fmt(mr.cam)}</td>
+      <td style="font-weight:700">${fmt(mr.costFirma)}</td>
+    </tr>`;
+  }
+  document.getElementById('monthly-total-body').innerHTML = monthlyRows;
+  document.getElementById('monthly-total-foot').innerHTML = `<tr class="grand-row">
+    <td>TOTAL AN</td>
+    <td>${fmt(mTotals.brut)}</td>
+    <td>${fmt(mTotals.valOreSupl)}</td>
+    <td>${fmt(mTotals.prime)}</td>
+    <td>(${fmt(mTotals.cas)})</td>
+    <td>(${fmt(mTotals.cass)})</td>
+    <td>(${fmt(mTotals.impozit)})</td>
+    <td>${fmt(mTotals.netTotal)}</td>
+    <td>${fmt(mTotals.valTichete)}</td>
+    <td>${fmt(mTotals.cam)}</td>
+    <td>${fmt(mTotals.costFirma)}</td>
+  </tr>`;
+}
+
+// =====================================================
+// RENDER DETALIU LUNAR
+// =====================================================
+function renderDetail() {
+  // Chips angajați
+  const chipsWrap = document.getElementById('emp-chips-wrap');
+  let chipsHtml = `<span style="font-size:0.75rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em;">Angajat:</span>`;
+  employees.forEach((emp, i) => {
+    chipsHtml += `<button class="emp-chip ${i === selectedEmpIdx ? 'active' : ''}" onclick="selectEmp(${i})">${emp.name}</button>`;
+  });
+  chipsWrap.innerHTML = chipsHtml;
+
+  const body = document.getElementById('detail-body');
+  if (employees.length === 0) {
+    body.innerHTML = '<tr><td colspan="3" style="text-align:center;padding:40px;color:var(--muted)">Adaugă angajați din tab-ul „Angajați"</td></tr>';
+    document.getElementById('detail-title').textContent = 'Stat de Plată';
+    return;
+  }
+
+  const emp = employees[selectedEmpIdx] || employees[0];
+  const r = calcSalariu(emp, selectedMonth);
+  const monthName = MONTHS[selectedMonth];
+
+  document.getElementById('detail-title').textContent = `Stat de Plată — ${emp.name} — ${monthName} 2026`;
+
+  const rows = [
+    { cat: 'VENITURI BRUTE', label: 'Salariu Brut Bază', desc: 'Conform contract individual de muncă', val: r.brut, type: 'pos' },
+    { label: 'Ore Suplimentare (25 ore × spor 200%)', desc: `Tarif orar: ${fmt(r.tarifOrar)} RON → ${fmt(r.tarifOrar)} × 3 × 25 ore`, val: r.valOreSupl, type: 'pos' },
+    { label: 'Prime / Bonusuri', desc: 'Venituri variabile lunare', val: r.prime, type: 'pos' },
+    { label: 'TOTAL BRUT IMPOZABIL', desc: 'Baza calcul contribuții', val: r.brutTotal, type: 'total' },
+    { sep: true },
+    { cat: 'REȚINERI ANGAJAT', label: 'Deducere Personală', desc: selectedMonth < 6 ? '300 RON (ian–iun 2026, salariu minim)' : '200 RON (iul–dec 2026, salariu minim)', val: -r.deducere, type: 'neutral' },
+    { label: 'CAS (25%)', desc: `Asigurări sociale · baza: ${fmt(r.bazaCAS)} RON`, val: -r.cas, type: 'neg' },
+    { label: 'CASS (10%)', desc: `Asigurări sănătate · baza: ${fmt(r.bazaCAS)} RON`, val: -r.cass, type: 'neg' },
+    { label: 'Impozit Venit (10%)', desc: `Baza impozabilă: ${fmt(r.bazaImpozit)} RON`, val: -r.impozit, type: 'neg' },
+    { label: 'NET SALARIU', desc: 'Suma plătită angajatului din salariu', val: r.netSalariu, type: 'total' },
+    { sep: true },
+    { cat: 'TICHETE DE MASĂ', label: `Valoare Tichete (${emp.zile} zile × 40 RON)`, desc: 'Suportate integral de angajator · scutite CAS/CASS', val: r.valTichete, type: 'pos' },
+    { label: 'Impozit Tichete (10%)', desc: 'Tichetele sunt supuse impozitului pe venit', val: -r.impozitTichete, type: 'neg' },
+    { label: 'NET TICHETE ÎNCASAT', desc: 'Valoarea netă primită de angajat', val: r.netTichete, type: 'total' },
+    { sep: true },
+    { cat: 'TOTAL VENIT NET', label: 'NET TOTAL ANGAJAT', desc: 'Net salariu + net tichete', val: r.netTotal, type: 'grand' },
+    { sep: true },
+    { cat: 'COSTURI ANGAJATOR', label: 'Brut Total', desc: 'Baza CAM', val: r.brutTotal, type: 'neutral' },
+    { label: 'CAM (2,25%)', desc: 'Contribuție Asiguratorie pentru Muncă', val: r.cam, type: 'neg' },
+    { label: 'Tichete de Masă (suportat)', desc: 'Costul brut al tichetelor pentru firmă', val: r.valTichete, type: 'neutral' },
+    { label: 'COST TOTAL FIRMĂ / LUNĂ', desc: 'Brut + CAM + Tichete', val: r.costFirma, type: 'grand' },
+  ];
+
+  let html = '';
+  rows.forEach(row => {
+    if (row.sep) {
+      html += `<tr><td colspan="3" style="padding:4px 0"><div style="height:1px;background:var(--border)"></div></td></tr>`;
+      return;
+    }
+    const isTotal = row.type === 'total' || row.type === 'grand';
+    const colorClass = row.type === 'neg' ? 'neg' : row.type === 'pos' ? 'pos' : '';
+    const fontWeight = isTotal ? 'font-weight:700;' : '';
+    const bgStyle = row.type === 'grand' ? 'background:var(--paper-dark);' : isTotal ? 'background:rgba(245,242,235,0.8);' : '';
+    const catStyle = row.cat ? 'padding-top:14px;' : '';
+
+    html += `<tr style="${bgStyle}">
+      <td style="${fontWeight}${catStyle}color:${row.type==='grand'?'var(--ink)':''}">${row.label}</td>
+      <td style="color:var(--muted);font-size:0.72rem;${catStyle}">${row.desc || ''}</td>
+      <td class="${colorClass}" style="${fontWeight}font-size:${row.type==='grand'?'1rem':'0.83rem'}">${row.type==='neg'?'('+fmt(Math.abs(row.val))+')':fmt(Math.abs(row.val))} RON</td>
+    </tr>`;
+  });
+
+  body.innerHTML = html;
+}
+
+// =====================================================
+// RENDER GRAFICE
+// =====================================================
+function renderCharts() {
+  if (employees.length === 0) return;
+
+  // Compute totals
+  let totalCAS=0,totalCASS=0,totalImpozit=0,totalCAM=0,totalTichete=0,totalNetSal=0,totalOreSupl=0,totalPrime=0;
+  let monthlyFirma = Array(12).fill(0);
+  let monthlyNet = Array(12).fill(0);
+  let monthlyBrut = Array(12).fill(0);
+  let monthlyContrib = Array(12).fill(0);
+  let empCosts = employees.map(() => 0);
+
+  employees.forEach((emp, ei) => {
+    for (let m = 0; m < 12; m++) {
+      const r = calcSalariu(emp, m);
+      totalCAS += r.cas;
+      totalCASS += r.cass;
+      totalImpozit += r.impozit;
+      totalCAM += r.cam;
+      totalTichete += r.valTichete;
+      totalNetSal += r.netSalariu;
+      totalOreSupl += r.valOreSupl;
+      totalPrime += r.prime;
+      monthlyFirma[m] += r.costFirma;
+      monthlyNet[m] += r.netTotal;
+      monthlyBrut[m] += r.brut;
+      monthlyContrib[m] += r.cas + r.cass + r.impozit + r.cam;
+      empCosts[ei] += r.costFirma;
+    }
+  });
+
+  const colors = {
+    red: '#c84b31',
+    green: '#2d6a4f',
+    yellow: '#e9c46a',
+    blue: '#457b9d',
+    purple: '#6a4e8c',
+    teal: '#2a9d8f',
+    ink: '#1a1a2e',
+    muted: '#8a8a9a'
+  };
+
+  destroyCharts();
+
+  // PIE — structura cost total
+  const ctxPie = document.getElementById('chart-pie').getContext('2d');
+  charts.pie = new Chart(ctxPie, {
+    type: 'doughnut',
+    data: {
+      labels: ['Net Salarii', 'CAS Angajat', 'CASS Angajat', 'Impozit Venit', 'CAM Angajator', 'Tichete', 'Ore Supl.', 'Prime'],
+      datasets: [{
+        data: [totalNetSal, totalCAS, totalCASS, totalImpozit, totalCAM, totalTichete, totalOreSupl, totalPrime].map(v => Math.round(v)),
+        backgroundColor: [colors.green, colors.red, '#e07050', '#e8a090', colors.blue, colors.yellow, colors.teal, colors.purple],
+        borderWidth: 2,
+        borderColor: '#fff'
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: { position: 'bottom', labels: { font: { family: 'Sora', size: 11 }, padding: 14, boxWidth: 14 } },
+        tooltip: {
+          callbacks: {
+            label: ctx => ` ${ctx.label}: ${fmtK(ctx.parsed)} RON`
+          }
+        }
+      }
+    }
+  });
+
+  // LINE — cost firmă lunar
+  const ctxLine = document.getElementById('chart-line').getContext('2d');
+  charts.line = new Chart(ctxLine, {
+    type: 'line',
+    data: {
+      labels: MONTHS_SHORT,
+      datasets: [{
+        label: 'Cost Total Firmă',
+        data: monthlyFirma.map(v => Math.round(v)),
+        borderColor: colors.red,
+        backgroundColor: 'rgba(200,75,49,0.08)',
+        borderWidth: 2.5,
+        pointBackgroundColor: colors.red,
+        pointRadius: 4,
+        fill: true,
+        tension: 0.35
+      }, {
+        label: 'Net Total Angajați',
+        data: monthlyNet.map(v => Math.round(v)),
+        borderColor: colors.green,
+        backgroundColor: 'rgba(45,106,79,0.05)',
+        borderWidth: 2,
+        pointBackgroundColor: colors.green,
+        pointRadius: 3,
+        fill: true,
+        tension: 0.35
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: { legend: { labels: { font: { family: 'Sora', size: 11 } } },
+        tooltip: { callbacks: { label: ctx => ` ${ctx.dataset.label}: ${fmtK(ctx.parsed.y)} RON` } }
+      },
+      scales: {
+        y: { ticks: { font: { family: 'DM Mono', size: 10 }, callback: v => fmtK(v) }, grid: { color: 'rgba(0,0,0,0.05)' } },
+        x: { ticks: { font: { family: 'Sora', size: 11 } } }
+      }
+    }
+  });
+
+  // BAR — cost per angajat
+  const ctxBar = document.getElementById('chart-bar-emp').getContext('2d');
+  charts.bar = new Chart(ctxBar, {
+    type: 'bar',
+    data: {
+      labels: employees.map(e => e.name.split(' ')[0]),
+      datasets: [{
+        label: 'Cost Total Anual',
+        data: empCosts.map(v => Math.round(v)),
+        backgroundColor: employees.map((_, i) => [colors.red, colors.green, colors.blue, colors.yellow, colors.teal, colors.purple][i % 6]),
+        borderRadius: 6,
+        borderWidth: 0
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: { legend: { display: false },
+        tooltip: { callbacks: { label: ctx => ` Cost anual: ${fmtK(ctx.parsed.y)} RON` } }
+      },
+      scales: {
+        y: { ticks: { font: { family: 'DM Mono', size: 10 }, callback: v => fmtK(v) }, grid: { color: 'rgba(0,0,0,0.05)' } },
+        x: { ticks: { font: { family: 'Sora', size: 11 } } }
+      }
+    }
+  });
+
+  // STACKED — brut vs net vs sarcini
+  const ctxStacked = document.getElementById('chart-stacked').getContext('2d');
+  charts.stacked = new Chart(ctxStacked, {
+    type: 'bar',
+    data: {
+      labels: MONTHS_SHORT,
+      datasets: [
+        {
+          label: 'Net Angajați',
+          data: monthlyNet.map(v => Math.round(v)),
+          backgroundColor: 'rgba(45,106,79,0.75)',
+          borderRadius: 3,
+          stack: 'cost'
+        },
+        {
+          label: 'Contrib. & Impozite',
+          data: monthlyContrib.map(v => Math.round(v)),
+          backgroundColor: 'rgba(200,75,49,0.7)',
+          borderRadius: 3,
+          stack: 'cost'
+        },
+        {
+          label: 'Tichete',
+          data: Array(12).fill(0).map((_, m) => {
+            let t = 0; employees.forEach(e => { t += calcSalariu(e, m).valTichete; }); return Math.round(t);
+          }),
+          backgroundColor: 'rgba(233,196,106,0.8)',
+          borderRadius: 3,
+          stack: 'cost'
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      plugins: { legend: { labels: { font: { family: 'Sora', size: 11 } } },
+        tooltip: { callbacks: { label: ctx => ` ${ctx.dataset.label}: ${fmtK(ctx.parsed.y)} RON` } }
+      },
+      scales: {
+        x: { stacked: true, ticks: { font: { family: 'Sora', size: 11 } } },
+        y: { stacked: true, ticks: { font: { family: 'DM Mono', size: 10 }, callback: v => fmtK(v) }, grid: { color: 'rgba(0,0,0,0.05)' } }
+      }
+    }
+  });
+}
+
+function destroyCharts() {
+  Object.values(charts).forEach(c => { try { c.destroy(); } catch(e){} });
+  charts = {};
+}
+
+// =====================================================
+// NAVIGATION
+// =====================================================
+function switchTab(tab) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + tab).classList.add('active');
+  event.target.classList.add('active');
+
+  if (tab === 'grafice') setTimeout(renderCharts, 50);
+}
+
+function selectMonth(m) {
+  selectedMonth = m;
+  document.querySelectorAll('.month-btn').forEach((b, i) => {
+    b.classList.toggle('active', i === m);
+  });
+  renderDetail();
+}
+
+function selectEmp(i) {
+  selectedEmpIdx = i;
+  renderDetail();
+}
+
+function renderAll() {
+  renderEmployeeTable();
+  renderAnnualBudget();
+  renderDetail();
+  if (document.getElementById('tab-grafice').classList.contains('active')) {
+    setTimeout(renderCharts, 50);
+  } else {
+    destroyCharts();
+  }
+}
+
+// =====================================================
+// DEMO DATA
+// =====================================================
+function loadDemo() {
+  employees = [
+    { id: 1, name: 'Popescu Ion', role: 'Manager Vânzări', brut: 9500, zile: 21, prime: 800 },
+    { id: 2, name: 'Ionescu Maria', role: 'Economist', brut: 7200, zile: 21, prime: 400 },
+    { id: 3, name: 'Constantin Alex', role: 'Tehnic Senior', brut: 8800, zile: 20, prime: 600 },
+    { id: 4, name: 'Dumitrescu Ana', role: 'HR Specialist', brut: 6500, zile: 21, prime: 300 },
+    { id: 5, name: 'Georgescu Radu', role: 'Contabil', brut: 7800, zile: 22, prime: 500 },
+  ];
+  renderAll();
+}
+
+// Init
+renderAll();
+</script>
+</body>
+</html>
